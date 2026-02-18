@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day 4 — Events & Conditions</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:#fff;color:#111;font-size:15px;line-height:1.65;max-width:900px;margin:0 auto;padding:2rem 2.5rem}
+h1{font-size:2.6rem;font-weight:900;line-height:1.1;margin-bottom:.4rem}
+h2{font-size:1.7rem;font-weight:900;margin:2.2rem 0 .5rem;line-height:1.15}
+h3{font-size:1.15rem;font-weight:800;margin:1.4rem 0 .4rem}
+h4{font-size:.95rem;font-weight:800;margin-bottom:.3rem}
+p{margin-bottom:.7rem}
+strong{font-weight:800}
+ul,ol{padding-left:1.3rem;margin-bottom:.7rem}
+li{margin-bottom:.3rem}
+.yl{color:#8a4500}.ylbg{background:#fff8e1;border:2px solid #f0b429}
+.or{color:#b91c1c}.orbg{background:#fff1f2;border:2px solid #e53e3e}
+.gr{color:#145225}.grbg{background:#e6f9ee;border:2px solid #22863a}
+.bl{color:#1e40af}.blbg{background:#eff6ff;border:2px solid #2563eb}
+.pu{color:#5b1e8c}.pubg{background:#f5f3ff;border:2px solid #7c3aed}
+.rd{color:#7f1d1d}.rdbg{background:#fff5f5;border:2px solid #dc2626}
+.pk{color:#831843}.pkbg{background:#fff0f7;border:2px solid #db2777}
+.hero{border:3px solid #111;border-radius:16px;padding:2rem 2.5rem;margin-bottom:2.5rem;background:#f8f8f8}
+.hero-day{font-size:.75rem;font-weight:900;letter-spacing:.15em;text-transform:uppercase;color:#555;margin-bottom:.5rem}
+.hero-chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.hchip{display:inline-block;padding:.3rem .85rem;border-radius:20px;font-size:.78rem;font-weight:800;border:2px solid}
+.label{display:inline-block;font-size:.7rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:.22rem .75rem;border-radius:20px;margin-bottom:.6rem;border:2px solid}
+.callout{border-radius:10px;padding:1rem 1.3rem;margin:1rem 0}
+.callout .tag{font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.35rem}
+.blocks{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.blk{display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .75rem;border-radius:6px;font-family:'Fira Code',monospace;font-size:.78rem;font-weight:500;color:#fff}
+.blk.hat{border-radius:14px 14px 6px 6px}
+.blk.ev-blk{background:#c97a00}
+.blk.cd-blk{background:#c0392b}
+.blk.mv-blk{background:#1565c0}
+.blk.sn-blk{background:#145225}
+.blk.hex::before{content:'⬡ ';font-size:.7rem}
+.flow{display:flex;align-items:center;justify-content:center;gap:0;margin:1.5rem 0;flex-wrap:wrap}
+.fn{text-align:center;padding:.9rem 1.3rem;border-radius:12px;min-width:120px;border:2.5px solid}
+.fn h4{font-size:.9rem;margin:0}
+.fn p{font-size:.72rem;margin:.2rem 0 0;color:#555}
+.farr{font-size:1.6rem;padding:0 .4rem;color:#555;align-self:center}
+pre,code{font-family:'Fira Code',monospace;font-size:.77rem;line-height:1.75}
+pre{background:#111;color:#f8f8f8;border-radius:10px;padding:1rem 1.25rem;margin:.8rem 0;overflow-x:auto;border:2px solid #333}
+.kw{color:#c678dd}.fn2{color:#61afef}.str{color:#98c379}.cm{color:#888;font-style:italic}.nu{color:#d19a66}.ev2{color:#f0c040}.cd2{color:#ff7043}.ac{color:#56e39f}
+.steps{list-style:none;padding:0;margin:.6rem 0;counter-reset:s}
+.steps li{counter-increment:s;display:flex;gap:.75rem;padding:.55rem 0;border-bottom:1px solid #e5e5e5;font-size:.9rem}
+.steps li:last-child{border:none}
+.steps li::before{content:counter(s);display:flex;align-items:center;justify-content:center;min-width:24px;height:24px;background:#111;color:#fff;border-radius:50%;font-size:.72rem;font-weight:900;flex-shrink:0;margin-top:.15rem}
+.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin:1rem 0}
+@media(max-width:620px){.game-grid,.compare,.grid3{grid-template-columns:1fr}}
+.game-card{border-radius:12px;padding:1.2rem 1.4rem}
+.bonus-wrap{border:3px dashed #7c3aed;border-radius:16px;padding:1.5rem 2rem;margin:2rem 0;background:#f9f7ff}
+.bonus-tag{display:inline-block;background:#7c3aed;color:#fff;font-size:.7rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;padding:.25rem .8rem;border-radius:20px;margin-bottom:.75rem}
+.badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.badge{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .9rem;border-radius:20px;font-size:.8rem;font-weight:800;border:2.5px solid}
+.ex-list{display:grid;gap:.9rem;margin-top:.8rem}
+.ex{border-radius:10px;padding:1rem 1.2rem;border-left:4px solid}
+.ex-hd{display:flex;align-items:baseline;gap:.6rem;margin-bottom:.35rem}
+.ex-n{font-size:.68rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .55rem;border-radius:20px;background:#111;color:#fff}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.8rem 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin:1rem 0}
+.pb{page-break-before:always;padding-top:1rem}
+@media print{
+  body{padding:1.2rem 1.5rem;font-size:13px}
+  pre{font-size:.72rem}
+  h1{font-size:2rem}
+  h2{font-size:1.4rem}
+  .pb{page-break-before:always}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-day">Kids Coding Class · Day 4 of 7</div>
+  <h1>Events &amp; Conditions</h1>
+  <p style="font-size:1.05rem;color:#333;margin:.3rem 0 0">Today you'll learn how to make your program <strong>listen</strong>, <strong>think</strong>, and <strong>react</strong> — the foundation of every game ever made.</p>
+  <div class="hero-chips">
+    <span class="hchip" style="color:#8a4500;border-color:#f0b429;background:#fff8e1">⚡ Events</span>
+    <span class="hchip" style="color:#b91c1c;border-color:#e53e3e;background:#fff1f2">🔀 Conditions</span>
+    <span class="hchip" style="color:#145225;border-color:#22863a;background:#e6f9ee">🕹 Game Build</span>
+    <span class="hchip" style="color:#5b1e8c;border-color:#7c3aed;background:#f5f3ff">⚡ Variables (Bonus)</span>
+  </div>
+</div>
+
+<!-- WARM UP -->
+
+<span class="label blbg bl">🔥 Warm-Up</span>
+
+<h2 class="bl">What Makes a Game Feel Alive?</h2>
+<p>Think about a game you love. When you press a button, something happens. When you get hit, something changes. When you win, the screen explodes with celebration.</p>
+<div class="callout blbg">
+  <div class="tag bl">Here's the answer</div>
+  <p style="margin:0">Games feel alive because they <strong>react to what you do</strong>. Every press, collision, and timer triggers a set of rules, and those rules decide what happens next. That logic has a name — <strong>Events</strong> and <strong>Conditions</strong> — and you'll understand both by the end of this class.</p>
+</div>
+
+<div class="flow">
+  <div class="fn ylbg yl" style="border-color:#f0b429"><div style="font-size:1.6rem">⚡</div><h4 class="yl">EVENT</h4><p>The trigger</p></div>
+  <div class="farr">→</div>
+  <div class="fn orbg or" style="border-color:#e53e3e"><div style="font-size:1.6rem">🤔</div><h4 class="or">CONDITION</h4><p>Yes or no?</p></div>
+  <div class="farr">→</div>
+  <div class="fn grbg gr" style="border-color:#22863a"><div style="font-size:1.6rem">✅</div><h4 class="gr">ACTION</h4><p>The reaction</p></div>
+</div>
+<p style="text-align:center;color:#666;font-size:.85rem;margin-top:-.4rem">This three-step pattern is the backbone of every game, app, and website ever built.</p>
+
+<div class="pb"></div>
+
+<!-- EVENTS -->
+
+<span class="label ylbg yl">⚡ Events</span>
+
+<h2 class="yl">Events — The Triggers That Start Everything</h2>
+<p>An <strong>event</strong> is something that happens and causes your program to react. The event is always the <em>first domino</em> — it falls, and everything after it follows.</p>
+
+<div class="callout ylbg">
+  <div class="tag yl">Real Life</div>
+  <p style="margin:0"><strong>Alarm goes off</strong> → you wake up. &nbsp;|&nbsp; <strong>Touch a hot stove</strong> → you pull your hand back. &nbsp;|&nbsp; <strong>Doorbell rings</strong> → you walk to the door. Something happens first. Then something else happens because of it.</p>
+</div>
+
+<h3>🎩 Hat Blocks — How Scratch Shows Events</h3>
+<p>In Scratch, events are shown as <strong>hat blocks</strong> — they have a rounded bump on top, like a hat. <strong>Hat blocks always sit at the very top of a stack. Nothing can go above them.</strong> They are the starting gun.</p>
+
+<div class="blocks">
+  <span class="blk hat ev-blk">when 🚩 clicked</span>
+  <span class="blk hat ev-blk">when this sprite clicked</span>
+  <span class="blk hat ev-blk">when [space] key pressed</span>
+  <span class="blk hat ev-blk">when I receive [message]</span>
+</div>
+
+<div class="compare" style="margin-top:1rem">
+  <div class="callout ylbg" style="margin:0"><div class="tag yl">when 🚩 clicked</div><p style="margin:0;font-size:.88rem">Runs when the player presses the green flag to start the program. Use this to start <em>everything</em>.</p></div>
+  <div class="callout ylbg" style="margin:0"><div class="tag yl">when this sprite clicked</div><p style="margin:0;font-size:.88rem">Fires when the player clicks directly on that sprite. Good for buttons and interactive objects.</p></div>
+  <div class="callout ylbg" style="margin:0"><div class="tag yl">when [space] key pressed</div><p style="margin:0;font-size:.88rem">Fires the moment a specific key is pressed. Use the dropdown to choose any key you want.</p></div>
+  <div class="callout ylbg" style="margin:0"><div class="tag yl">when I receive [message]</div><p style="margin:0;font-size:.88rem">Sprites can send and receive messages to talk to each other. Useful for "Game Over" or "Level Up" moments.</p></div>
+</div>
+
+<h3>⚡ Events — Quick Practice</h3>
+<div class="ex-list">
+  <div class="ex ylbg" style="border-color:#f0b429">
+    <div class="ex-hd"><span class="ex-n">Task 1</span><strong>Click Sprite → Say Hello</strong></div>
+    <p style="margin:.2rem 0;font-size:.88rem">Add <code style="background:#c97a00;color:#fff;padding:.1rem .4rem;border-radius:4px;font-size:.78rem">when this sprite clicked</code> → <code style="background:#145225;color:#fff;padding:.1rem .4rem;border-radius:4px;font-size:.78rem">say [Hello!] for 2 seconds</code>. Click the sprite and see what happens.</p>
+  </div>
+  <div class="ex ylbg" style="border-color:#f0b429">
+    <div class="ex-hd"><span class="ex-n">Task 2</span><strong>Space Key → Jump</strong></div>
+    <p style="margin:.2rem 0;font-size:.88rem">Use <code style="background:#c97a00;color:#fff;padding:.1rem .4rem;border-radius:4px;font-size:.78rem">when [space] pressed</code> → change y by 50 → wait 0.3 seconds → change y by -50. Press space and watch the jump.</p>
+  </div>
+  <div class="ex ylbg" style="border-color:#f0b429">
+    <div class="ex-hd"><span class="ex-n">Task 3</span><strong>Arrow Keys → Move Left &amp; Right</strong></div>
+    <p style="margin:.2rem 0;font-size:.88rem">Build two separate stacks: right arrow → change x by 10, and left arrow → change x by -10. Two hat blocks, two stacks.</p>
+    <pre style="margin:.6rem 0 0;font-size:.74rem"><span class="ev2">when [right arrow] key pressed</span>
+  <span class="ac">change x by (10)</span>
+
+<span class="ev2">when [left arrow] key pressed</span>
+<span class="ac">change x by (-10)</span></pre>
+
+  </div>
+</div>
+
+<div class="pb"></div>
+
+<!-- CONDITIONS -->
+
+<span class="label orbg or">🔀 Conditions</span>
+
+<h2 class="or">Conditions — Your Program's Yes/No Brain</h2>
+<p>A <strong>condition</strong> is a question your program asks itself, and the answer is always <strong>YES or NO</strong>. Based on the answer, the program decides what to do next. Conditions are what give your program a brain.</p>
+
+<div class="callout orbg">
+  <div class="tag or">Real Life</div>
+  <p style="margin:0">
+    <strong>If</strong> it's raining → take an umbrella.<br>
+    <strong>If</strong> your score reaches 10 → you win.<br>
+    <strong>If</strong> you touch the enemy → game over.
+  </p>
+</div>
+
+<h3>⬡ Condition Blocks — Hexagon Shaped</h3>
+<p>In Scratch, condition blocks are <strong>hexagon shaped</strong> — pointy on both sides. They snap into the diamond slot of an IF block and always answer <strong>YES or NO</strong>. That's it. Nothing in between.</p>
+
+<div class="blocks">
+  <span class="blk hex cd-blk">touching edge?</span>
+  <span class="blk hex cd-blk">touching [Sprite2]?</span>
+  <span class="blk hex cd-blk">key [space] pressed?</span>
+  <span class="blk hex cd-blk">mouse down?</span>
+</div>
+
+<h3>IF vs IF-ELSE — One Path or Two?</h3>
+<div class="compare">
+  <div class="callout orbg" style="margin:0">
+    <div class="tag or">IF — One Path</div>
+    <p style="font-size:.85rem;margin-bottom:.5rem">Only reacts when the answer is <strong>YES</strong>. If NO, nothing happens — the program just moves past it.</p>
+    <pre style="margin:0;font-size:.74rem"><span class="cd2">if</span> <span class="fn2">&lt;touching edge?&gt;</span> <span class="cd2">then</span>
+  <span class="ac">say [Ouch!] for 1 sec</span>
+<span class="cd2">end</span></pre>
+  </div>
+  <div class="callout grbg" style="margin:0">
+    <div class="tag gr">IF-ELSE — Two Paths</div>
+    <p style="font-size:.85rem;margin-bottom:.5rem">Does one thing if YES, and a <em>different</em> thing if NO. Use this when every single moment matters.</p>
+    <pre style="margin:0;font-size:.74rem"><span class="cd2">if</span> <span class="fn2">&lt;touching edge?&gt;</span> <span class="cd2">then</span>
+  <span class="ac">bounce off edge</span>
+<span class="cd2">else</span>
+  <span class="ac">move 5 steps</span>
+<span class="cd2">end</span></pre>
+  </div>
+</div>
+
+<div class="callout orbg">
+  <div class="tag or">Critical Rule</div>
+  <p style="margin:0">Conditions must live inside a <strong>forever loop</strong> to keep checking. Outside a loop, the IF only runs once at the start — then never again.</p>
+</div>
+
+<div class="pb"></div>
+
+<!-- CONDITION EXERCISES -->
+
+<span class="label orbg or">🔀 Conditions — 10 Exercises</span>
+
+<h2 class="or">Build Your Condition Skills</h2>
+<p>Work through these one at a time. Each exercise adds something new on top of what you learned before.</p>
+
+<div class="ex-list">
+
+  <div class="ex orbg" style="border-color:#e53e3e">
+    <div class="ex-hd"><span class="ex-n">Ex 1</span><strong>Bounce at the Edge</strong></div>
+    <p style="font-size:.88rem;margin:.2rem 0 .5rem">Make a sprite move and bounce whenever it touches the edge. This is the simplest condition you can build — one check, one reaction.</p>
+    <pre style="margin:0;font-size:.74rem"><span class="ev2">when 🚩 clicked</span>
+<span class="ac">forever</span>
+  <span class="ac">  move (5) steps</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;touching edge?&gt;</span> <span class="cd2">then</span>
+    <span class="ac">    bounce off edge</span>
+  <span class="cd2">  end</span>
+<span class="ac">end</span></pre>
+  </div>
+
+  <div class="ex orbg" style="border-color:#e53e3e">
+    <div class="ex-hd"><span class="ex-n">Ex 2</span><strong>Touch a Sprite → Say Something</strong></div>
+    <p style="font-size:.88rem;margin:.2rem 0 .5rem">Add a second sprite to the stage. When your main sprite touches it, say "Ouch!" for 1 second. You need to rename your sprites — check the name under the stage and make sure it matches what's in the IF block.</p>
+    <pre style="margin:0;font-size:.74rem"><span class="ev2">when 🚩 clicked</span>
+<span class="ac">forever</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;touching [Sprite2]?&gt;</span> <span class="cd2">then</span>
+    <span class="ac">    say [Ouch!] for (1) seconds</span>
+  <span class="cd2">  end</span>
+<span class="ac">end</span></pre>
+  </div>
+
+  <div class="ex orbg" style="border-color:#e53e3e">
+    <div class="ex-hd"><span class="ex-n">Ex 3</span><strong>IF-ELSE — React Both Ways</strong></div>
+    <p style="font-size:.88rem;margin:.2rem 0 .5rem">Upgrade Ex 2 to use IF-ELSE. If touching the sprite → say "Tag! You're it!" else → move 3 steps forward. Now your sprite never stops — it's either reacting or moving, every single frame.</p>
+    <pre style="margin:0;font-size:.74rem"><span class="ev2">when 🚩 clicked</span>
+<span class="ac">forever</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;touching [Sprite2]?&gt;</span> <span class="cd2">then</span>
+    <span class="ac">    say [Tag! You're it!] for (1) seconds</span>
+  <span class="cd2">  else</span>
+    <span class="ac">    move (3) steps</span>
+  <span class="cd2">  end</span>
+<span class="ac">end</span></pre>
+  </div>
+
+  <div class="ex orbg" style="border-color:#e53e3e">
+    <div class="ex-hd"><span class="ex-n">Ex 4</span><strong>Change Colour Every Bounce</strong></div>
+    <p style="font-size:.88rem;margin:.2rem 0 .5rem">Extend Ex 1: every time the sprite hits the edge, also change the colour effect by 25. Run it and watch the colours cycle as it bounces around the screen.</p>
+    <pre style="margin:0;font-size:.74rem"><span class="ev2">when 🚩 clicked</span>
+<span class="ac">forever</span>
+  <span class="ac">  move (4) steps</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;touching edge?&gt;</span> <span class="cd2">then</span>
+    <span class="ac">    bounce off edge</span>
+    <span class="ac">    change [color] effect by (25)</span>
+  <span class="cd2">  end</span>
+<span class="ac">end</span></pre>
+  </div>
+
+  <div class="ex orbg" style="border-color:#e53e3e">
+    <div class="ex-hd"><span class="ex-n">Ex 5</span><strong>Boundary Check — Don't Fall Off the Edge</strong></div>
+    <p style="font-size:.88rem;margin:.2rem 0 .5rem">Move your sprite with arrow keys, but only allow movement if the sprite is <strong>not</strong> touching the edge. You'll use the "not" operator block — find it in the Operators section. This stops your sprite from going off-screen.</p>
+    <pre style="margin:0;font-size:.74rem"><span class="ev2">when 🚩 clicked</span>
+<span class="ac">forever</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;key [right arrow] pressed?&gt;</span> <span class="cd2">then</span>
+    <span class="cd2">    if</span> <span class="fn2">&lt;not &lt;touching edge?&gt;&gt;</span> <span class="cd2">then</span>
+      <span class="ac">      change x by (10)</span>
+    <span class="cd2">    end</span>
+  <span class="cd2">  end</span>
+<span class="ac">end</span></pre>
+  </div>
+
+  <div class="ex orbg" style="border-color:#e53e3e">
+    <div class="ex-hd"><span class="ex-n">Ex 6</span><strong>Touching a Colour → Teleport</strong></div>
+    <p style="font-size:.88rem;margin:.2rem 0 .5rem">Open the backdrop editor and draw a thick bright-red line somewhere on the stage. Now check: if your sprite touches that red colour → send it to a random position. Your sprite teleports whenever it hits the line. Try it.</p>
+    <pre style="margin:0;font-size:.74rem"><span class="ev2">when 🚩 clicked</span>
+<span class="ac">forever</span>
+  <span class="ac">  move (3) steps</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;touching color [red]?&gt;</span> <span class="cd2">then</span>
+    <span class="ac">    go to (random position)</span>
+  <span class="cd2">  end</span>
+<span class="ac">end</span></pre>
+  </div>
+
+  <div class="ex orbg" style="border-color:#e53e3e">
+    <div class="ex-hd"><span class="ex-n">Ex 7</span><strong>Game Over on Touch</strong></div>
+    <p style="font-size:.88rem;margin:.2rem 0 .5rem">Add an enemy sprite that moves automatically (bouncing). On your player: if touching the enemy → say "Game Over! 💀" for 2 seconds → stop all. This is the core mechanic of every "avoid the enemy" game.</p>
+    <pre style="margin:0;font-size:.74rem"><span class="cm">-- Player sprite --</span>
+<span class="ev2">when 🚩 clicked</span>
+<span class="ac">forever</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;touching [Enemy]?&gt;</span> <span class="cd2">then</span>
+    <span class="ac">    say [Game Over! 💀] for (2) seconds</span>
+    <span class="ac">    stop [all]</span>
+  <span class="cd2">  end</span>
+<span class="ac">end</span>
+
+<span class="cm">– Enemy sprite –</span>
+<span class="ev2">when 🚩 clicked</span>
+<span class="ac">forever</span>
+<span class="ac">  move (4) steps</span>
+<span class="cd2">  if</span> <span class="fn2"><touching edge?></span> <span class="cd2">then</span>
+<span class="ac">    bounce off edge</span>
+<span class="cd2">  end</span>
+<span class="ac">end</span></pre>
+
+  </div>
+
+  <div class="ex orbg" style="border-color:#e53e3e">
+    <div class="ex-hd"><span class="ex-n">Ex 8</span><strong>Mouse Follower That Stops When Close</strong></div>
+    <p style="font-size:.88rem;margin:.2rem 0 .5rem">Make a sprite that chases your cursor but stops when it gets close. Use IF-ELSE with the distance operator: if the distance to mouse pointer is greater than 20 → move 5 steps, else → stop and say something. The sprite chases, catches, celebrates.</p>
+    <pre style="margin:0;font-size:.74rem"><span class="ev2">when 🚩 clicked</span>
+<span class="ac">forever</span>
+  <span class="ac">  point toward (mouse-pointer)</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;(distance to [mouse-pointer]) &gt; (20)&gt;</span> <span class="cd2">then</span>
+    <span class="ac">    move (5) steps</span>
+  <span class="cd2">  else</span>
+    <span class="ac">    say [Got you! 😄] for (0.5) seconds</span>
+  <span class="cd2">  end</span>
+<span class="ac">end</span></pre>
+  </div>
+
+  <div class="ex orbg" style="border-color:#e53e3e">
+    <div class="ex-hd"><span class="ex-n">Ex 9</span><strong>Nested Conditions — Two Checks at Once</strong></div>
+    <p style="font-size:.88rem;margin:.2rem 0 .5rem">Put an IF inside another IF. The outer check: is the space key pressed? The inner check: is the sprite also touching the edge right now? Only when <strong>both</strong> are true at the same time → say "Escaped!" This is called a <strong>nested condition</strong>.</p>
+    <pre style="margin:0;font-size:.74rem"><span class="ev2">when 🚩 clicked</span>
+<span class="ac">forever</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;key [space] pressed?&gt;</span> <span class="cd2">then</span>
+    <span class="cd2">    if</span> <span class="fn2">&lt;touching edge?&gt;</span> <span class="cd2">then</span>
+      <span class="ac">      say [Escaped! 🎉] for (1) seconds</span>
+    <span class="cd2">    end</span>
+  <span class="cd2">  end</span>
+<span class="ac">end</span></pre>
+  </div>
+
+  <div class="ex orbg" style="border-color:#e53e3e">
+    <div class="ex-hd"><span class="ex-n">Ex 10</span><strong>Full Mini-Game — Three Conditions Together</strong></div>
+    <p style="font-size:.88rem;margin:.2rem 0 .5rem">Build a complete mini-game using at least <strong>three conditions</strong>: arrow keys to move, a bouncing enemy to avoid, and a "safe zone" sprite to reach. Pick your own background. Name all your sprites properly. Test every condition works.</p>
+    <pre style="margin:0;font-size:.74rem"><span class="cm">-- Player sprite --</span>
+<span class="ev2">when 🚩 clicked</span>
+<span class="ac">forever</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;key [right arrow] pressed?&gt;</span> <span class="cd2">then</span> <span class="ac">change x by (8)</span> <span class="cd2">end</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;key [left arrow] pressed?&gt;</span>  <span class="cd2">then</span> <span class="ac">change x by (-8)</span> <span class="cd2">end</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;key [up arrow] pressed?&gt;</span>    <span class="cd2">then</span> <span class="ac">change y by (8)</span>  <span class="cd2">end</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;key [down arrow] pressed?&gt;</span>  <span class="cd2">then</span> <span class="ac">change y by (-8)</span> <span class="cd2">end</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;touching [Enemy]?&gt;</span> <span class="cd2">then</span>
+    <span class="ac">    say [Game Over! 💀] for (2) seconds</span>  <span class="ac">stop [all]</span>
+  <span class="cd2">  end</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;touching [SafeZone]?&gt;</span> <span class="cd2">then</span>
+    <span class="ac">    say [Safe! ✅] for (1) seconds</span>
+  <span class="cd2">  end</span>
+<span class="ac">end</span>
+
+<span class="cm">– Enemy sprite –</span>
+<span class="ev2">when 🚩 clicked</span>
+<span class="ac">forever</span>
+<span class="ac">  move (4) steps</span>
+<span class="cd2">  if</span> <span class="fn2"><touching edge?></span> <span class="cd2">then</span> <span class="ac">bounce off edge</span> <span class="cd2">end</span>
+<span class="ac">end</span></pre>
+
+  </div>
+
+</div>
+
+<div class="pb"></div>
+
+<!-- GAME BUILD -->
+
+<span class="label grbg gr">🕹 Game Build — 20 min</span>
+
+<h2 class="gr">Build Your Game</h2>
+<p>Choose one game. Apply everything — events for movement, conditions for collisions, forever loops to keep it running.</p>
+
+<div class="game-grid">
+  <div class="game-card grbg">
+    <span class="label grbg gr" style="font-size:.68rem">Option A</span>
+    <h3 class="gr" style="margin-top:.4rem">🪣 Catch the Object</h3>
+    <p style="font-size:.88rem">A bowl moves left/right at the bottom. An apple falls from the top. Catch it before it hits the floor.</p>
+    <ul style="font-size:.85rem;margin-top:.5rem">
+      <li>Arrow keys move the bowl</li>
+      <li>Apple falls from random x position</li>
+      <li>Touching bowl → "Got it!" → reset</li>
+      <li>Touching bottom → "Missed!" → reset</li>
+    </ul>
+  </div>
+  <div class="game-card blbg">
+    <span class="label blbg bl" style="font-size:.68rem">Option B</span>
+    <h3 class="bl" style="margin-top:.4rem">🏃 Avoid the Enemy</h3>
+    <p style="font-size:.88rem">Your hero moves with arrow keys. An enemy moves on its own. Touch the enemy and it's over.</p>
+    <ul style="font-size:.85rem;margin-top:.5rem">
+      <li>4-direction arrow key movement</li>
+      <li>Enemy bounces automatically</li>
+      <li>Touching enemy → "Game Over!" → stop all</li>
+      <li>Challenge: add a second enemy</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Build in This Order — Don't Skip</h3>
+<ol class="steps">
+  <li><div><strong>Set up your sprites.</strong> Add player + object/enemy from the Scratch library. Rename them by clicking the name below the stage. Correct names are essential — your IF blocks depend on them.</div></li>
+  <li><div><strong>Player movement.</strong> Use key pressed events + forever loop. Test it before touching anything else. If the player doesn't move, stop and fix it now.</div></li>
+  <li><div><strong>Object or enemy behaviour.</strong> Option A: go to random x at top, fall by changing y. Option B: move + bounce on edge. Each happens inside its own forever loop.</div></li>
+  <li><div><strong>The win/lose condition.</strong> Inside the forever loop, add your IF block. Check if touching player or enemy. Make something happen — say a message, reset, stop all.</div></li>
+  <li><div><strong>Test and debug.</strong> Play the game. Fix anything that doesn't work. Check sprite names, check loops, check conditions. One thing at a time.</div></li>
+</ol>
+
+<h3>Starter Code — Option A (Full Logic)</h3>
+<pre><span class="cm">-- Apple (falling object) --</span>
+<span class="ev2">when 🚩 clicked</span>
+<span class="ac">forever</span>
+  <span class="ac">  go to x:(pick random(-200)to(200)) y:(170)</span>
+  <span class="ac">  repeat until</span> <span class="fn2">&lt;(y position) &lt; (-165)&gt;</span>
+    <span class="ac">    change y by (-5)</span>
+    <span class="cd2">    if</span> <span class="fn2">&lt;touching [Bowl]?&gt;</span> <span class="cd2">then</span>
+      <span class="ac">      say [Got it! 🎉] for (1) seconds</span>
+      <span class="ac">      go to x:(pick random(-200)to(200)) y:(170)</span>
+    <span class="cd2">    end</span>
+  <span class="ac">  end</span>
+  <span class="ac">  say [Missed! 😢] for (1) seconds</span>
+<span class="ac">end</span>
+
+<span class="cm">– Bowl (player) –</span>
+<span class="ev2">when 🚩 clicked</span>
+<span class="ac">go to y:(-150)</span>
+<span class="ac">forever</span>
+<span class="cd2">  if</span> <span class="fn2"><key [right arrow] pressed?></span> <span class="cd2">then</span> <span class="ac">change x by (10)</span>  <span class="cd2">end</span>
+<span class="cd2">  if</span> <span class="fn2"><key [left arrow] pressed?></span>  <span class="cd2">then</span> <span class="ac">change x by (-10)</span> <span class="cd2">end</span>
+<span class="ac">end</span></pre>
+
+<!-- DEBUGGING -->
+
+<div class="callout rdbg" style="margin-top:1.5rem">
+  <div class="tag rd">🐛 When Things Break — Check These First</div>
+  <ol class="steps" style="margin-top:.5rem">
+    <li><div><strong>Sprite names don't match.</strong> IF says "touching [Sprite2]?" but you renamed it "Bowl"? It silently fails. Fix the name in the IF block.</div></li>
+    <li><div><strong>No forever loop.</strong> The condition runs once and stops. Wrap it in a forever loop — that's what keeps it checking continuously.</div></li>
+    <li><div><strong>Wrong condition in the IF.</strong> "Touching edge?" and "touching sprite?" do completely different things. Check the hexagon block inside the IF is the right one.</div></li>
+    <li><div><strong>Blocks not snapped together.</strong> A block that looks connected but isn't will do nothing. Drag it off and reconnect it — listen for the click.</div></li>
+  </ol>
+</div>
+
+<div class="pb"></div>
+
+<!-- CREATIVE CHALLENGE -->
+
+<span class="label pkbg pk">✨ Creative Challenge — 10 min</span>
+
+<h2 class="pk">Change ONE Thing to Make It Better</h2>
+<p>You have 10 minutes. Pick exactly one improvement and go all in on it. Don't rush — do one thing well.</p>
+
+<div class="grid3">
+  <div class="callout pkbg" style="margin:0"><div class="tag pk">Idea</div><p style="margin:0;font-size:.85rem"><strong>🔊 Add Sound</strong> — Play a sound when you catch something or get hit.</p></div>
+  <div class="callout pkbg" style="margin:0"><div class="tag pk">Idea</div><p style="margin:0;font-size:.85rem"><strong>⚡ Go Faster</strong> — Increase the speed number in your move or change y block.</p></div>
+  <div class="callout pkbg" style="margin:0"><div class="tag pk">Idea</div><p style="margin:0;font-size:.85rem"><strong>🌅 New Background</strong> — Pick a backdrop from the Scratch library.</p></div>
+  <div class="callout pkbg" style="margin:0"><div class="tag pk">Idea</div><p style="margin:0;font-size:.85rem"><strong>👾 Second Enemy</strong> — Duplicate the enemy sprite, adjust its speed slightly.</p></div>
+  <div class="callout pkbg" style="margin:0"><div class="tag pk">Idea</div><p style="margin:0;font-size:.85rem"><strong>👗 Change Costume</strong> — Edit the sprite or switch to a different character entirely.</p></div>
+  <div class="callout pkbg" style="margin:0"><div class="tag pk">Idea</div><p style="margin:0;font-size:.85rem"><strong>😂 Funnier Message</strong> — Change the reaction text to something that makes your class laugh.</p></div>
+</div>
+
+<!-- BONUS -->
+
+<div class="bonus-wrap">
+  <span class="bonus-tag">⚡ Bonus — Fast Finishers Only</span>
+  <h2 class="pu" style="margin:0 0 .4rem">Variables — Adding a Score Counter</h2>
+  <p>Done with everything? Add a live score counter to your game.</p>
+
+  <div class="callout pubg" style="margin:.8rem 0">
+    <div class="tag pu">What is a Variable?</div>
+    <p style="margin:0">A variable is a <strong>labelled box that holds a number</strong>. Your program can read it, change it, and show it on screen at any time. Think of a scoreboard — the label is "Score", the box holds the current number, and it goes up every time something happens.</p>
+  </div>
+
+  <h3 class="pu">Add a Score Counter — 4 Steps</h3>
+  <ol class="steps">
+    <li><div><strong>Make a Variable.</strong> Go to Variables → "Make a Variable" → name it "Score" → OK. It appears on the stage automatically.</div></li>
+    <li><div><strong>Reset at start.</strong> Add <code style="background:#111;color:#c678dd;padding:.1rem .4rem;border-radius:4px;font-size:.77rem">set [Score] to 0</code> right after <code>when 🚩 clicked</code>. Resets every new game.</div></li>
+    <li><div><strong>Add 1 when you score.</strong> Inside the IF touching player? block, add <code style="background:#111;color:#c678dd;padding:.1rem .4rem;border-radius:4px;font-size:.77rem">change [Score] by 1</code>. Every catch = +1 point.</div></li>
+    <li><div><strong>Win condition.</strong> After changing score, add: if Score = 5 → say "YOU WIN! 🏆" → stop all. Now your game has an actual ending.</div></li>
+  </ol>
+
+  <pre><span class="ev2">when 🚩 clicked</span>
+<span class="kw">set [Score] to (0)</span>
+<span class="ac">forever</span>
+  <span class="cd2">  if</span> <span class="fn2">&lt;touching [Bowl]?&gt;</span> <span class="cd2">then</span>
+    <span class="ac">    say [Got it! 🎉] for (1) seconds</span>
+    <span class="kw">    change [Score] by (1)</span>
+    <span class="cd2">    if</span> <span class="fn2">&lt;(Score) = (5)&gt;</span> <span class="cd2">then</span>
+      <span class="ac">      say [YOU WIN! 🏆] for (2) seconds</span>
+      <span class="ac">      stop [all]</span>
+    <span class="cd2">    end</span>
+    <span class="ac">    go to x:(pick random(-200)to(200)) y:(170)</span>
+  <span class="cd2">  end</span>
+<span class="ac">end</span></pre>
+
+</div>
+
+<!-- RECAP -->
+
+<span class="label blbg bl">🏆 Recap</span>
+
+<h2 class="bl">What You Can Do Now</h2>
+
+<div class="compare" style="margin:.8rem 0">
+  <div class="callout ylbg" style="margin:0"><div class="tag yl">⚡ Events</div><p style="font-size:.88rem;margin:0">You know that hat blocks start everything. You can use green flag, key pressed, sprite clicked, and receive message to trigger actions.</p></div>
+  <div class="callout orbg" style="margin:0"><div class="tag or">🔀 Conditions</div><p style="font-size:.88rem;margin:0">You understand IF vs IF-ELSE, hexagon blocks, and why conditions need to live inside forever loops.</p></div>
+  <div class="callout grbg" style="margin:0"><div class="tag gr">🕹 Game Mechanics</div><p style="font-size:.88rem;margin:0">You built a working game using events, conditions, and forever loops — movement, collision, reaction.</p></div>
+  <div class="callout rdbg" style="margin:0"><div class="tag rd">🐛 Debugging</div><p style="font-size:.88rem;margin:0">You know where to look when things break: names, loops, conditions, connections.</p></div>
+</div>
+
+<h3>Today's Skill Badges</h3>
+<div class="badges">
+  <span class="badge" style="color:#8a4500;border-color:#f0b429;background:#fff8e1">⚡ Event-Driven Programming</span>
+  <span class="badge" style="color:#b91c1c;border-color:#e53e3e;background:#fff1f2">🔀 Conditional Logic</span>
+  <span class="badge" style="color:#145225;border-color:#22863a;background:#e6f9ee">🕹 Game Mechanics</span>
+  <span class="badge" style="color:#7f1d1d;border-color:#dc2626;background:#fff5f5">🐛 Debugging</span>
+  <span class="badge" style="color:#1e40af;border-color:#2563eb;background:#eff6ff">🔄 Forever Loops</span>
+  <span class="badge" style="color:#5b1e8c;border-color:#7c3aed;background:#f5f3ff">✨ Creative Problem Solving</span>
+</div>
+
+<div class="callout blbg" style="text-align:center;margin-top:1.5rem">
+  <div class="tag bl">👀 Next Up — Day 5</div>
+  <p style="margin:.3rem 0 0"><strong>Loops &amp; Repetition</strong> — the secret to making your program do things over and over without repeating the same code. Your games are about to get much smarter and much shorter.</p>
+</div>
+
+<div style="text-align:center;margin-top:1.5rem;padding-top:1rem;border-top:2px solid #e5e5e5">
+  <p style="font-size:.78rem;color:#888">Day 4 · Events &amp; Conditions · Kids Coding Class</p>
+</div>
+
+</body>
+</html>
